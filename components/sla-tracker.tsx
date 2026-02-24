@@ -168,19 +168,16 @@ export function SLATracker({
     }
 
     try {
-      const res = await fetch(
-        "https://orlmuller.app.n8n.cloud/webhook-test/trigger-lead",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            waitTime: 1,
-            leadId: trimmedName,
-            status: "pending",
-            phone: trimmedPhone,
-          }),
-        }
-      )
+      const res = await fetch("/api/trigger-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          waitTime: 1,
+          leadId: trimmedName,
+          status: "pending",
+          phone: trimmedPhone,
+        }),
+      })
 
       if (!res.ok) {
         throw new Error(`Error ${res.status}`)
